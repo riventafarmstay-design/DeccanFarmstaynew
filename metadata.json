@@ -1,0 +1,6 @@
+{
+  "name": "DeccanFarmstay",
+  "description": "Escape the ordinary and experience countryside living at DeccanFarmstay — a peaceful nature retreat with a private swimming pool, glass conservatory lounge, landscaped lawn, and spacious air-conditioned villa hall.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
