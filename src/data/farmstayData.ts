@@ -44,15 +44,17 @@ export interface WhyChooseItem {
   description: string;
 }
 
+const assetUrl = (filename: string) => `${import.meta.env.BASE_URL}assets/aistudio/${filename}`;
+
 export const BRAND_ASSETS = {
-  logo: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_1.39.33_PM__1__93232af2.jpeg',
-  heroExterior: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_1.39.47_PM_2b10db1f.jpeg',
-  poolPerimeter: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_1.43.43_PM_e6733822.jpeg',
-  glassPavilion: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_1.39.33_PM_3da82e3e.jpeg',
-  mainLoungeTv: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_1.39.34_PM_3dd462ca.jpeg',
-  grandHallWide: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_1.39.32_PM_408e17b1.jpeg',
-  seatingNook: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_1.39.32_PM__1__762b486b.jpeg',
-  readingCorner: '/assets/aistudio/WhatsApp_Image_2026-12-23_at_1.39.29_PM_5aed08bf.jpeg',
+  logo: assetUrl('WhatsApp_Image_2026-12-23_at_1.39.33_PM__1__93232af2.jpeg'),
+  heroExterior: assetUrl('WhatsApp_Image_2026-12-23_at_1.39.47_PM_2b10db1f.jpeg'),
+  poolPerimeter: assetUrl('WhatsApp_Image_2026-12-23_at_1.43.43_PM_e6733822.jpeg'),
+  glassPavilion: assetUrl('WhatsApp_Image_2026-12-23_at_1.39.33_PM_3da82e3e.jpeg'),
+  mainLoungeTv: assetUrl('WhatsApp_Image_2026-12-23_at_1.39.34_PM_3dd462ca.jpeg'),
+  grandHallWide: assetUrl('WhatsApp_Image_2026-12-23_at_1.39.32_PM_408e17b1.jpeg'),
+  seatingNook: assetUrl('WhatsApp_Image_2026-12-23_at_1.39.32_PM__1__762b486b.jpeg'),
+  readingCorner: assetUrl('WhatsApp_Image_2026-12-23_at_1.39.29_PM_5aed08bf.jpeg'),
 };
 
 export const CONTACT_PLACEHOLDERS = {
