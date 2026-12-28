@@ -30,20 +30,21 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Build site
+        env:
+          NODE_ENV: production
         run: npm run build
 
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5
-
-      - name: Stamp live site URL into sitemap.xml, robots.txt, and SEO HTML pages
+      - name: Verify build output
         run: |
-          LIVE_URL="${{ steps.pages.outputs.base_url }}"
-          LIVE_URL="${LIVE_URL%/}"
-          if [ -n "$LIVE_URL" ]; then
-            sed -i "s|https://deccanfarmstay.com|${LIVE_URL}|g" dist/sitemap.xml dist/robots.txt dist/index.html dist/*.html dist/blog/*.html 2>/dev/null || true
-            echo "Updated SEO URLs for ${LIVE_URL}"
-          fi
+          test -f dist/index.html
+          test -f dist/CNAME
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
+          test -f dist/.nojekyll
+          ! grep -q 'src="/src/main.tsx"' dist/index.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

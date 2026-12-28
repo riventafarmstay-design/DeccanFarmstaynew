@@ -44,7 +44,9 @@ export interface WhyChooseItem {
   description: string;
 }
 
-const assetUrl = (filename: string) => `${import.meta.env.BASE_URL}assets/aistudio/${filename}`;
+const rawBaseUrl = import.meta.env?.BASE_URL ?? './';
+const baseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl : `${rawBaseUrl}/`;
+const assetUrl = (filename: string) => `${baseUrl}assets/aistudio/${filename}`;
 
 export const BRAND_ASSETS = {
   logo: assetUrl('WhatsApp_Image_2026-12-23_at_1.39.33_PM__1__93232af2.jpeg'),
