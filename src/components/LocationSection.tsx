@@ -87,7 +87,7 @@ export function LocationSection() {
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
               <a
-                href="https://instagram.com"
+                href={CONTACT_PLACEHOLDERS.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"

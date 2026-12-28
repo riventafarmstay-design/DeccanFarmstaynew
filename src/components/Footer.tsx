@@ -100,7 +100,7 @@ export function Footer() {
 
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="https://instagram.com"
+                href={CONTACT_PLACEHOLDERS.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"

@@ -66,6 +66,8 @@ export const CONTACT_PLACEHOLDERS = {
   mapEmbedUrl:
     'https://maps.google.com/maps?q=6-95%2FA%2C%20Brahmanpalle%2C%20Venkatapur%2C%20Telangana%20502334&t=&z=14&ie=UTF8&iwloc=&output=embed',
   googleMapsUrl: 'https://maps.app.goo.gl/RcviLmpAVvjKGCVr9',
+  instagramUrl:
+    'https://www.instagram.com/deccanfarmstay?jplx=MTg1NDBobWh4N2lvZg%3D%3D&utm_source=qr',
 };
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
