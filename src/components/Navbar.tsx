@@ -2,11 +2,11 @@ import {useEffect, useState} from 'react';
 import {Menu, X} from 'lucide-react';
 
 const NAV_LINKS = [
-  {label: 'Home', href: '#home'},
   {label: 'About Us', href: '#about'},
   {label: 'Stay', href: '#stay'},
   {label: 'Experiences', href: '#experiences'},
   {label: 'Gallery', href: '#gallery'},
+  {label: 'Journal', href: './blog/'},
   {label: 'Contact', href: '#contact'},
 ];
 

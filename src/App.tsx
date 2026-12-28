@@ -4,9 +4,11 @@ import {AccommodationSection} from './components/AccommodationSection';
 import {BookingSection} from './components/BookingSection';
 import {ExperiencesSection} from './components/ExperiencesSection';
 import {FacilitiesSection} from './components/FacilitiesSection';
+import {FaqSection} from './components/FaqSection';
 import {Footer} from './components/Footer';
 import {GallerySection} from './components/GallerySection';
 import {Hero} from './components/Hero';
+import {JournalSection} from './components/JournalSection';
 import {LocationSection} from './components/LocationSection';
 import {Navbar} from './components/Navbar';
 import {WhyChooseSection} from './components/WhyChooseSection';
@@ -33,6 +35,8 @@ export default function App() {
         <FacilitiesSection />
         <GallerySection />
         <WhyChooseSection />
+        <JournalSection />
+        <FaqSection />
         <BookingSection
           preferredSpace={preferredSpace}
           onClearPreferredSpace={() => setPreferredSpace('')}

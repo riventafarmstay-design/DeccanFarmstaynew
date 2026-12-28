@@ -4,11 +4,13 @@ import {PropertyImage} from './PropertyImage';
 
 const QUICK_LINKS = [
   {label: 'Home', href: '#home'},
-  {label: 'About Us', href: '#about'},
   {label: 'Stay', href: '#stay'},
-  {label: 'Experiences', href: '#experiences'},
   {label: 'Gallery', href: '#gallery'},
+  {label: 'Journal & Guides', href: './blog/'},
+  {label: 'Guest FAQ', href: './faq.html'},
+  {label: 'Directions (Venkatapur)', href: './directions-venkatapur.html'},
   {label: 'Book Your Stay', href: '#booking'},
+  {label: 'Sitemap', href: './sitemap.xml'},
 ];
 
 export function Footer() {
