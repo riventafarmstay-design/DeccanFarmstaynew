@@ -3,13 +3,15 @@ import {BRAND_ASSETS, CONTACT_PLACEHOLDERS} from '../data/farmstayData';
 import {PropertyImage} from './PropertyImage';
 
 const QUICK_LINKS = [
-  {label: 'Home', href: '#home'},
-  {label: 'Stay', href: '#stay'},
-  {label: 'Gallery', href: '#gallery'},
+  {label: 'The Estate', href: '#about'},
+  {label: 'Suites & Tours', href: '#video-tours'},
+  {label: 'Photo Gallery', href: '#gallery'},
   {label: 'Journal & Guides', href: './blog/'},
+  {label: 'Farmhouse in Hyderabad', href: './blog/farmhouse-in-hyderabad-private-pool-retreat.html'},
+  {label: 'Night Pool & Terrace Guide', href: './blog/farmhouse-in-hyderabad-with-night-pool-and-terrace.html'},
+  {label: 'Farmhouse in Toopran', href: './blog/farmhouse-in-toopran-private-pool.html'},
   {label: 'Guest FAQ', href: './faq.html'},
   {label: 'Directions (Venkatapur)', href: './directions-venkatapur.html'},
-  {label: 'Book Your Stay', href: '#booking'},
   {label: 'Sitemap', href: './sitemap.xml'},
 ];
 
@@ -17,14 +19,13 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#141414] text-white pt-16 pb-10">
+    <footer className="bg-[#0E0D0C] text-[#FDFCF9] border-t border-[#D5BA8C]/20 pt-16 pb-10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/12">
-          {/* Brand Crest & Description */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-[#D5BA8C]/15">
           <div className="md:col-span-5">
             <a
               href="#home"
-              className="inline-block rounded-xl bg-[#FAF8F2] p-3 max-w-[180px] mb-5"
+              className="inline-block bg-[#FDFCF9] p-3 border border-[#D5BA8C]/35 max-w-[175px] mb-5"
             >
               <PropertyImage
                 src={BRAND_ASSETS.logo}
@@ -32,21 +33,20 @@ export function Footer() {
                 className="w-full h-auto object-contain mix-blend-multiply"
               />
             </a>
-            <p className="text-sm text-neutral-300 leading-relaxed max-w-sm">
-              A peaceful countryside retreat shaped for slow mornings, quiet swims, and shared
-              moments close to nature.
+            <p className="text-sm text-[#CFC8BC] leading-relaxed max-w-sm">
+              A private countryside sanctuary in Brahmanpalle, Venkatapur near Toopran and
+              Hyderabad — shaped for slow mornings, quiet swims, and warm lit evenings.
             </p>
           </div>
 
-          {/* Quick Links */}
           <div className="md:col-span-3">
-            <h3 className="font-serif text-xl font-medium text-[#DFC79E] mb-4">Quick Links</h3>
-            <ul className="space-y-2.5 text-sm text-neutral-300">
+            <h3 className="font-serif text-xl font-medium text-[#D5BA8C] mb-4">Explore</h3>
+            <ul className="space-y-2.5 text-sm text-[#CFC8BC]">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="hover:text-white transition-colors underline-offset-4 hover:underline"
+                    className="hover:text-[#FDFCF9] transition-colors underline-offset-4 hover:underline"
                   >
                     {link.label}
                   </a>
@@ -55,16 +55,15 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact Summary */}
           <div className="md:col-span-4">
-            <h3 className="font-serif text-xl font-medium text-[#DFC79E] mb-4">Contact</h3>
-            <ul className="space-y-3 text-sm text-neutral-300">
+            <h3 className="font-serif text-xl font-medium text-[#D5BA8C] mb-4">Concierge</h3>
+            <ul className="space-y-3 text-sm text-[#CFC8BC]">
               <li>
                 <a
                   href={CONTACT_PLACEHOLDERS.phoneHref}
-                  className="inline-flex items-center gap-2.5 hover:text-white transition-colors tabular-nums"
+                  className="inline-flex items-center gap-2.5 hover:text-[#FDFCF9] transition-colors tabular-nums"
                 >
-                  <Phone className="w-4 h-4 text-[#DFC79E]" aria-hidden="true" />
+                  <Phone className="w-4 h-4 text-[#D5BA8C]" aria-hidden="true" />
                   <span>{CONTACT_PLACEHOLDERS.phoneDisplay}</span>
                 </a>
               </li>
@@ -73,27 +72,27 @@ export function Footer() {
                   href={`https://wa.me/${CONTACT_PLACEHOLDERS.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2.5 hover:text-[#FDFCF9] transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#DFC79E]" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 text-[#D5BA8C]" aria-hidden="true" />
                   <span>WhatsApp Booking Enquiry</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${CONTACT_PLACEHOLDERS.email}`}
-                  className="inline-flex items-center gap-2.5 hover:text-white transition-colors break-all"
+                  className="inline-flex items-center gap-2.5 hover:text-[#FDFCF9] transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 text-[#DFC79E] shrink-0" aria-hidden="true" />
+                  <Mail className="w-4 h-4 text-[#D5BA8C] shrink-0" aria-hidden="true" />
                   <span>{CONTACT_PLACEHOLDERS.email}</span>
                 </a>
               </li>
-              <li className="text-xs text-neutral-400 leading-relaxed pt-1">
+              <li className="text-xs text-[#A8A095] leading-relaxed pt-1">
                 <a
                   href={CONTACT_PLACEHOLDERS.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="hover:text-[#FDFCF9] underline-offset-4 hover:underline"
                 >
                   {CONTACT_PLACEHOLDERS.locationLabel}
                 </a>
@@ -106,7 +105,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-white/10 text-white hover:bg-white/20 transition-colors"
+                className="inline-flex items-center justify-center w-9 h-9 border border-[#D5BA8C]/35 bg-[#161412] text-[#FDFCF9] hover:border-[#D5BA8C] hover:text-[#D5BA8C] transition-colors"
               >
                 <Instagram className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -115,7 +114,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-white/10 text-white hover:bg-white/20 transition-colors"
+                className="inline-flex items-center justify-center w-9 h-9 border border-[#D5BA8C]/35 bg-[#161412] text-[#FDFCF9] hover:border-[#D5BA8C] hover:text-[#D5BA8C] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -123,9 +122,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9E968A]">
           <p>© {year} DeccanFarmstay. All rights reserved.</p>
-          <p>Escape the Ordinary. Experience the Deccan.</p>
+          <p>Private Pool Estate · Venkatapur, Telangana</p>
         </div>
       </div>
     </footer>

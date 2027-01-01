@@ -11,6 +11,8 @@ import {Hero} from './components/Hero';
 import {JournalSection} from './components/JournalSection';
 import {LocationSection} from './components/LocationSection';
 import {Navbar} from './components/Navbar';
+import {NightShowcaseSection} from './components/NightShowcaseSection';
+import {VideoToursSection} from './components/VideoToursSection';
 import {WhyChooseSection} from './components/WhyChooseSection';
 
 export default function App() {
@@ -25,12 +27,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1A1A1A] overflow-x-hidden">
+    <div className="min-h-screen bg-[#FDFCF9] text-[#161412] overflow-x-hidden">
       <Navbar />
       <main>
         <Hero />
         <AboutSection />
+        <NightShowcaseSection />
         <AccommodationSection onSelectSpaceForBooking={handleSelectSpaceForBooking} />
+        <VideoToursSection />
         <ExperiencesSection />
         <FacilitiesSection />
         <GallerySection />

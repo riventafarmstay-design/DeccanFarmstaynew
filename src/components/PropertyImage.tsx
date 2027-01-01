@@ -23,10 +23,10 @@ export function PropertyImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#F1EEE9] text-[#8C6D3F] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#ECE7DE] text-[#9A7B4F] p-6 text-center ${className}`}
       >
-        <Trees className="w-8 h-8 mb-2 opacity-80" strokeWidth={1.5} />
-        <span className="font-serif text-lg tracking-wide text-[#1A1A1A]">{fallbackLabel}</span>
+        <Trees className="w-8 h-8 mb-2 opacity-80" strokeWidth={1.4} />
+        <span className="font-serif text-lg tracking-wide text-[#161412]">{fallbackLabel}</span>
       </div>
     );
   }

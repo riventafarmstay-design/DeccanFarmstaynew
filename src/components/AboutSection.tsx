@@ -3,12 +3,11 @@ import {PropertyImage} from './PropertyImage';
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-20 sm:py-28 bg-white">
+    <section id="about" className="py-24 sm:py-32 bg-[#FDFCF9] text-[#161412]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Editorial Copy + Official Crest Logo */}
           <div className="lg:col-span-6 order-2 lg:order-1">
-            <div className="mb-8 inline-block rounded-xl bg-[#FAF8F2] p-3 border border-[#E5E1D9] max-w-[205px]">
+            <div className="mb-8 inline-block bg-[#FAF7F0] p-3 border border-[#E2DDD2] max-w-[180px]">
               <PropertyImage
                 src={BRAND_ASSETS.logo}
                 alt="Official DeccanFarmstay emblem featuring hills, sunrise, villa, and leaves"
@@ -17,55 +16,52 @@ export function AboutSection() {
               />
             </div>
 
-            <p className="text-xs font-medium tracking-[0.18em] text-[#8C6D3F] uppercase mb-3">
-              About DeccanFarmstay
+            <p className="text-xs font-medium tracking-[0.2em] text-[#9A7B4F] mb-3.5">
+              The Estate
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-medium text-[#1A1A1A] leading-[1.12] tracking-[-0.01em]">
-              A Little Escape. A Lot of Nature.
+            <h2 className="font-serif text-3xl sm:text-5xl font-medium text-[#161412] leading-[1.12] tracking-[-0.015em]">
+              Space, Light, and Unhurried <span className="italic font-normal">Calm</span>.
             </h2>
 
-            <div className="mt-6 space-y-5 text-base sm:text-[17px] text-[#5A5A5A] leading-[1.7] max-w-[60ch]">
+            <div className="mt-6 space-y-5 text-[15.5px] sm:text-base text-[#5F584E] leading-[1.8] max-w-[58ch]">
               <p>
-                DeccanFarmstay is a peaceful countryside destination crafted for unhurried days,
-                open skies, and meaningful time together. Tucked within a walled green lawn framed
-                by palms and flowering borders, it offers a refreshing alternative to crowded city
-                hotels.
+                Set inside a quiet walled lawn in Brahmanpalle, Venkatapur — serving guests seeking
+                a private farmhouse near Hyderabad and Toopran — DeccanFarmstay offers a serene
+                alternative to crowded resorts.
               </p>
               <p>
-                Spend your morning beside the blue mosaic pool, unwind in the sunlit glass
-                conservatory, and gather in the expansive air-conditioned living hall as evening
-                settles in. Whether you are visiting with family or a close group of friends, every
-                space invites you to slow down and enjoy the moment.
+                Move effortlessly from morning tea off the villa patio to sunny swims in the blue
+                mosaic pool, afternoons inside the panoramic glass conservatory, and warm evenings
+                under the Edison-lit courtyard terrace.
               </p>
             </div>
 
-            <div className="mt-9 pt-7 border-t border-[#E5E1D9] grid grid-cols-2 sm:grid-cols-3 gap-6">
+            <div className="mt-10 pt-8 border-t border-[#E2DDD2] flex flex-wrap gap-x-10 gap-y-5">
               <div>
-                <p className="font-serif text-2xl font-medium text-[#1A1A1A]">Private Pool</p>
-                <p className="mt-1 text-xs text-[#5A5A5A]">Mosaic-tiled with stone deck</p>
+                <p className="font-serif text-xl text-[#161412]">Walled Privacy</p>
+                <p className="mt-1 text-xs text-[#5F584E]">Exclusively for your group</p>
               </div>
               <div>
-                <p className="font-serif text-2xl font-medium text-[#1A1A1A]">Glass Pavilion</p>
-                <p className="mt-1 text-xs text-[#5A5A5A]">Panoramic lawn &amp; pool views</p>
+                <p className="font-serif text-xl text-[#161412]">Day &amp; Night</p>
+                <p className="mt-1 text-xs text-[#5F584E]">Illuminated pool &amp; terrace</p>
               </div>
-              <div className="col-span-2 sm:col-span-1">
-                <p className="font-serif text-2xl font-medium text-[#1A1A1A]">Grand Hall</p>
-                <p className="mt-1 text-xs text-[#5A5A5A]">AC lounge, dining &amp; pantry</p>
+              <div>
+                <p className="font-serif text-xl text-[#161412]">Direct Hosting</p>
+                <p className="mt-1 text-xs text-[#5F584E]">Quick WhatsApp booking</p>
               </div>
             </div>
           </div>
 
-          {/* Villa & Glass Pavilion Poolside Exterior */}
           <div className="lg:col-span-6 order-1 lg:order-2">
-            <div className="relative overflow-hidden rounded-xl aspect-[4/3] lg:aspect-[5/4] bg-[#F1EEE9]">
+            <div className="relative overflow-hidden aspect-[4/3] lg:aspect-[5/4] bg-[#ECE7DE]">
               <PropertyImage
                 src={BRAND_ASSETS.heroExterior}
                 alt="DeccanFarmstay white villa, glass conservatory pavilion, green lawn, and blue tiled swimming pool"
-                className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
               />
             </div>
-            <p className="mt-3 text-xs text-[#5A5A5A] tracking-wide">
-              The main villa, glass conservatory pavilion, and poolside lawn at DeccanFarmstay.
+            <p className="mt-3.5 text-xs text-[#5F584E] tracking-wide">
+              The main villa, glass conservatory pavilion, and manicured lawn at DeccanFarmstay.
             </p>
           </div>
         </div>

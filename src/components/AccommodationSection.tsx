@@ -35,35 +35,33 @@ export function AccommodationSection({onSelectSpaceForBooking}: AccommodationSec
   };
 
   return (
-    <section id="stay" className="py-20 sm:py-28 bg-[#F8F7F4]">
+    <section id="stay" className="py-24 sm:py-32 bg-[#FDFCF9] text-[#161412]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-8 border-b border-[#E2DDD2]">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#8C6D3F] uppercase mb-3">
-              Spaces &amp; Accommodation
+            <p className="text-xs font-medium tracking-[0.2em] text-[#9A7B4F] mb-3">
+              Living Spaces
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-medium text-[#1A1A1A] leading-[1.1]">
-              Stay Close to Nature
+            <h2 className="font-serif text-3xl sm:text-5xl font-medium text-[#161412] leading-[1.1]">
+              Designed for Quiet Retreats
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-[#5A5A5A] max-w-md leading-relaxed">
-            Explore the photographed living and outdoor spaces at DeccanFarmstay. Individual
-            bedroom suite details and room photographs are shared directly upon booking enquiry.
+          <p className="text-sm sm:text-base text-[#5F584E] max-w-md leading-relaxed">
+            Explore the villa great hall, panoramic glass conservatory, and day-to-night poolside
+            grounds. Bedroom video tours follow directly below.
           </p>
         </div>
 
-        {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
           {ACCOMMODATION_SPACES.map((space) => (
             <article
               key={space.id}
-              className="group flex flex-col bg-white rounded-xl overflow-hidden border border-[#E5E1D9] transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5"
+              className="group flex flex-col bg-white border border-[#E2DDD2] transition-colors duration-300 hover:border-[#9A7B4F]"
             >
               <button
                 type="button"
                 onClick={() => openDetails(space)}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1EEE9] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
+                className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECE7DE] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
                 aria-label={`View details for ${space.name}`}
               >
                 <PropertyImage
@@ -73,33 +71,31 @@ export function AccommodationSection({onSelectSpaceForBooking}: AccommodationSec
                 />
               </button>
 
-              <div className="flex flex-col flex-1 p-6 sm:p-7">
-                <p className="text-xs font-medium tracking-wide text-[#8C6D3F] mb-2">
+              <div className="flex flex-col flex-1 p-7">
+                <p className="text-xs font-medium tracking-[0.12em] text-[#9A7B4F] mb-2">
                   {space.subtitle}
                 </p>
-                <h3 className="font-serif text-2xl sm:text-[26px] font-medium text-[#1A1A1A] leading-snug">
+                <h3 className="font-serif text-2xl sm:text-[26px] font-medium text-[#161412] leading-snug">
                   {space.name}
                 </h3>
-                <p className="mt-3 text-sm text-[#5A5A5A] leading-relaxed">
+                <p className="mt-3 text-sm text-[#5F584E] leading-relaxed">
                   {space.description}
                 </p>
 
-                {/* Confirmed amenities list */}
-                <ul className="mt-5 pt-5 border-t border-[#F1EEE9] space-y-2 text-xs text-[#3F3F3F]">
+                <ul className="mt-5 pt-5 border-t border-[#ECE7DE] space-y-2 text-xs text-[#3A352E]">
                   {space.confirmedAmenities.slice(0, 4).map((amenity) => (
-                    <li key={amenity} className="flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#8C6D3F] shrink-0" aria-hidden="true" />
+                    <li key={amenity} className="flex items-center gap-2.5">
+                      <Check className="w-3.5 h-3.5 text-[#9A7B4F] shrink-0" aria-hidden="true" />
                       <span>{amenity}</span>
                     </li>
                   ))}
                 </ul>
 
-                {/* Card Actions */}
-                <div className="mt-auto pt-6 flex items-center justify-between gap-3">
+                <div className="mt-auto pt-7 flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => openDetails(space)}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A1A1A] hover:text-[#8C6D3F] transition-colors cursor-pointer whitespace-nowrap shrink-0 py-2"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#161412] hover:text-[#9A7B4F] transition-colors cursor-pointer whitespace-nowrap shrink-0 py-2"
                   >
                     <span>View Details</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -108,9 +104,9 @@ export function AccommodationSection({onSelectSpaceForBooking}: AccommodationSec
                   <button
                     type="button"
                     onClick={() => handleBookClick(space.name)}
-                    className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-md bg-[#1A1A1A] text-white hover:bg-[#333333] transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
+                    className="inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-medium tracking-[0.04em] rounded-[2px] bg-[#161412] text-[#FDFCF9] hover:bg-[#2F2A25] transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
                   >
-                    Book Now
+                    Reserve
                   </button>
                 </div>
               </div>
@@ -119,7 +115,6 @@ export function AccommodationSection({onSelectSpaceForBooking}: AccommodationSec
         </div>
       </div>
 
-      {/* Space Details Modal */}
       {activeSpace && (
         <div
           role="dialog"
@@ -129,20 +124,19 @@ export function AccommodationSection({onSelectSpaceForBooking}: AccommodationSec
           onClick={() => setActiveSpace(null)}
         >
           <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white rounded-xl shadow-2xl"
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#FDFCF9] text-[#161412] border border-[#E2DDD2] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveSpace(null)}
               aria-label="Close space details"
-              className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/95 text-[#1A1A1A] hover:bg-[#F8F7F4] shadow-md cursor-pointer transition-colors"
+              className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-10 h-10 bg-[#FDFCF9]/95 text-[#161412] hover:bg-white shadow-sm cursor-pointer transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
-            {/* Primary Modal Image */}
-            <div className="relative aspect-[16/10] bg-[#F1EEE9] overflow-hidden">
+            <div className="relative aspect-[16/10] bg-[#161412] overflow-hidden">
               <PropertyImage
                 src={activeSpace.images[activeImageIndex]?.src ?? activeSpace.coverImage}
                 alt={activeSpace.images[activeImageIndex]?.alt ?? activeSpace.coverAlt}
@@ -151,7 +145,6 @@ export function AccommodationSection({onSelectSpaceForBooking}: AccommodationSec
               />
             </div>
 
-            {/* Thumbnail switcher */}
             {activeSpace.images.length > 1 && (
               <div className="px-6 sm:px-8 pt-4 flex gap-3 overflow-x-auto">
                 {activeSpace.images.map((img, idx) => (
@@ -159,10 +152,10 @@ export function AccommodationSection({onSelectSpaceForBooking}: AccommodationSec
                     key={img.src}
                     type="button"
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative shrink-0 rounded-md overflow-hidden border-2 transition-all cursor-pointer ${
+                    className={`relative shrink-0 overflow-hidden border transition-all cursor-pointer ${
                       activeImageIndex === idx
-                        ? 'border-[#1A1A1A] opacity-100'
-                        : 'border-transparent opacity-65 hover:opacity-100'
+                        ? 'border-[#161412] opacity-100'
+                        : 'border-transparent opacity-60 hover:opacity-100'
                     }`}
                   >
                     <PropertyImage
@@ -175,48 +168,47 @@ export function AccommodationSection({onSelectSpaceForBooking}: AccommodationSec
               </div>
             )}
 
-            {/* Modal Content */}
             <div className="p-6 sm:p-8">
-              <p className="text-xs font-medium tracking-[0.16em] text-[#8C6D3F] uppercase">
+              <p className="text-xs font-medium tracking-[0.14em] text-[#9A7B4F]">
                 {activeSpace.subtitle}
               </p>
               <h3
                 id="space-modal-title"
-                className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#1A1A1A]"
+                className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#161412]"
               >
                 {activeSpace.name}
               </h3>
 
-              <p className="mt-4 text-sm sm:text-base text-[#5A5A5A] leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-[#5F584E] leading-relaxed">
                 {activeSpace.longDescription}
               </p>
 
-              <div className="mt-6 pt-6 border-t border-[#E5E1D9]">
-                <h4 className="font-serif text-xl text-[#1A1A1A] mb-3">Confirmed Features</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#3F3F3F]">
+              <div className="mt-6 pt-6 border-t border-[#E2DDD2]">
+                <h4 className="font-serif text-xl text-[#161412] mb-3">Confirmed Features</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#3A352E]">
                   {activeSpace.confirmedAmenities.map((amenity) => (
                     <div key={amenity} className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#8C6D3F] shrink-0" aria-hidden="true" />
+                      <Check className="w-4 h-4 text-[#9A7B4F] shrink-0" aria-hidden="true" />
                       <span>{amenity}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="mt-5 text-xs text-[#6B6B6B] italic">{activeSpace.placeholderNote}</p>
+              <p className="mt-5 text-xs text-[#6E675C] italic">{activeSpace.placeholderNote}</p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => handleBookClick(activeSpace.name)}
-                  className="inline-flex items-center justify-center px-7 py-3 text-sm font-medium rounded-md bg-[#1A1A1A] text-white hover:bg-[#333333] transition-colors cursor-pointer min-h-[44px]"
+                  className="inline-flex items-center justify-center px-7 py-3 text-[13px] font-medium tracking-[0.05em] rounded-[2px] bg-[#161412] text-[#FDFCF9] hover:bg-[#2F2A25] transition-colors cursor-pointer min-h-[44px]"
                 >
-                  Enquire About This Stay
+                  Enquire About This Space
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveSpace(null)}
-                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-md border border-[#D4CFC5] text-[#1A1A1A] hover:bg-[#F8F7F4] transition-colors cursor-pointer min-h-[44px]"
+                  className="inline-flex items-center justify-center px-6 py-3 text-[13px] font-medium rounded-[2px] border border-[#CFC8BC] text-[#161412] hover:bg-[#F5F2EC] transition-colors cursor-pointer min-h-[44px]"
                 >
                   Close
                 </button>

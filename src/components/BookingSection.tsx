@@ -101,58 +101,62 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
     onClearPreferredSpace();
   };
 
+  const inputClass =
+    'w-full rounded-[2px] bg-[#FDFCF9] border border-[#E2DDD2] px-4 py-3 text-sm text-[#161412] placeholder:text-[#8E867B] focus:outline-none focus:border-[#9A7B4F] min-h-[44px]';
+
   return (
-    <section id="booking" className="py-20 sm:py-28 bg-white">
+    <section
+      id="booking"
+      className="py-24 sm:py-32 bg-[#FDFCF9] text-[#161412] border-t border-[#E2DDD2]"
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Copy & Direct WhatsApp Option */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#8C6D3F] uppercase mb-3">
-              Direct Enquiries
+            <p className="text-xs font-medium tracking-[0.2em] text-[#9A7B4F] mb-3 uppercase">
+              Private Reservations
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-medium text-[#1A1A1A] leading-[1.1]">
-              Your Countryside Escape Awaits
+            <h2 className="font-serif text-3xl sm:text-5xl font-medium text-[#161412] leading-[1.08]">
+              Reserve Your Countryside Retreat
             </h2>
-            <p className="mt-5 text-base text-[#5A5A5A] leading-relaxed">
+            <p className="mt-5 text-base text-[#5F584E] leading-relaxed">
               Share your preferred dates and group size below. Our team will confirm availability,
-              room details, and booking terms directly with you.
+              suite details, and booking terms directly with you.
             </p>
 
-            <div className="mt-8 pt-7 border-t border-[#E5E1D9]">
-              <p className="text-sm font-medium text-[#1A1A1A] mb-3">
-                Prefer to message us directly?
+            <div className="mt-9 pt-7 border-t border-[#E2DDD2]">
+              <p className="text-sm font-medium text-[#161412] mb-3">
+                Prefer direct concierge assistance?
               </p>
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-medium rounded-md bg-[#1A1A1A] text-white hover:bg-[#333333] transition-colors whitespace-nowrap min-h-[46px]"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-[13px] font-medium tracking-[0.05em] rounded-[2px] bg-[#161412] text-[#FDFCF9] hover:bg-[#2F2B26] transition-colors whitespace-nowrap min-h-[46px]"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Book via WhatsApp</span>
+                <span>Reserve via WhatsApp</span>
               </a>
-              <p className="mt-3 text-xs text-[#5A5A5A] tabular-nums">
+              <p className="mt-3 text-xs text-[#5F584E] tabular-nums">
                 Call or WhatsApp: {CONTACT_PLACEHOLDERS.phoneDisplay}
               </p>
             </div>
           </div>
 
-          {/* Right Form Card */}
-          <div className="lg:col-span-7 bg-[#F8F7F4] rounded-xl p-6 sm:p-10 border border-[#E5E1D9]">
+          <div className="lg:col-span-7 bg-white border border-[#E2DDD2] p-6 sm:p-10">
             {submitted ? (
               <div className="py-6 text-center sm:text-left">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#1A1A1A]/8 text-[#1A1A1A] mb-5">
+                <div className="inline-flex items-center justify-center w-12 h-12 border border-[#9A7B4F]/40 bg-[#F5F2EC] text-[#9A7B4F] mb-5">
                   <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
                 </div>
-                <h3 className="font-serif text-3xl font-medium text-[#1A1A1A]">
+                <h3 className="font-serif text-3xl font-medium text-[#161412]">
                   Enquiry Ready to Send
                 </h3>
-                <p className="mt-3 text-sm sm:text-base text-[#5A5A5A] leading-relaxed max-w-xl">
-                  Thank you, <span className="font-medium text-[#1A1A1A]">{form.guestName}</span>.
+                <p className="mt-3 text-sm sm:text-base text-[#5F584E] leading-relaxed max-w-xl">
+                  Thank you, <span className="font-medium text-[#161412]">{form.guestName}</span>.
                   Your stay details for <span className="font-medium tabular-nums">{form.checkIn}</span>{' '}
                   to <span className="font-medium tabular-nums">{form.checkOut}</span> (
-                  <span className="tabular-nums">{form.guests}</span> guests) have been prepared.
-                  Send them instantly on WhatsApp to confirm availability.
+                  <span className="tabular-nums">{form.guests}</span> guests) are prepared. Send
+                  them on WhatsApp to confirm availability.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -160,7 +164,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium rounded-md bg-[#1A1A1A] text-white hover:bg-[#333333] transition-colors min-h-[44px]"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium tracking-[0.04em] rounded-[2px] bg-[#161412] text-[#FDFCF9] hover:bg-[#2F2B26] transition-colors min-h-[44px]"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Continue on WhatsApp</span>
@@ -168,7 +172,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-md border border-[#D4CFC5] bg-white text-[#1A1A1A] hover:bg-[#F1EEE9] transition-colors cursor-pointer min-h-[44px]"
+                    className="inline-flex items-center justify-center px-6 py-3 text-[13px] font-medium rounded-[2px] border border-[#E2DDD2] bg-[#FDFCF9] text-[#161412] hover:bg-[#F5F2EC] transition-colors cursor-pointer min-h-[44px]"
                   >
                     New Enquiry
                   </button>
@@ -177,12 +181,12 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 {preferredSpace && (
-                  <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E5E1D9] text-xs font-medium text-[#8C6D3F]">
+                  <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2DDD2] text-xs font-medium text-[#9A7B4F]">
                     <span>Enquiring about: {preferredSpace}</span>
                     <button
                       type="button"
                       onClick={onClearPreferredSpace}
-                      className="underline hover:text-[#1A1A1A] cursor-pointer"
+                      className="underline hover:text-[#161412] cursor-pointer"
                     >
                       Clear
                     </button>
@@ -193,7 +197,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                   <div>
                     <label
                       htmlFor="guestName"
-                      className="block text-xs font-medium text-[#1A1A1A] mb-2"
+                      className="block text-xs font-medium text-[#161412] mb-2"
                     >
                       Guest Name *
                     </label>
@@ -204,14 +208,14 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                       value={form.guestName}
                       onChange={(e) => setForm({...form, guestName: e.target.value})}
                       placeholder="Your full name"
-                      className="w-full rounded-md bg-white border border-[#D4CFC5] px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#1A1A1A] min-h-[44px]"
+                      className={inputClass}
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block text-xs font-medium text-[#1A1A1A] mb-2"
+                      className="block text-xs font-medium text-[#161412] mb-2"
                     >
                       Phone Number *
                     </label>
@@ -222,7 +226,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                       value={form.phone}
                       onChange={(e) => setForm({...form, phone: e.target.value})}
                       placeholder="+91 93461 23497"
-                      className="w-full rounded-md bg-white border border-[#D4CFC5] px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#1A1A1A] min-h-[44px]"
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -231,7 +235,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-medium text-[#1A1A1A] mb-2"
+                      className="block text-xs font-medium text-[#161412] mb-2"
                     >
                       Email Address *
                     </label>
@@ -242,14 +246,14 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                       value={form.email}
                       onChange={(e) => setForm({...form, email: e.target.value})}
                       placeholder="you@example.com"
-                      className="w-full rounded-md bg-white border border-[#D4CFC5] px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#1A1A1A] min-h-[44px]"
+                      className={inputClass}
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="guests"
-                      className="block text-xs font-medium text-[#1A1A1A] mb-2"
+                      className="block text-xs font-medium text-[#161412] mb-2"
                     >
                       Number of Guests *
                     </label>
@@ -261,7 +265,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                       required
                       value={form.guests}
                       onChange={(e) => setForm({...form, guests: e.target.value})}
-                      className="w-full rounded-md bg-white border border-[#D4CFC5] px-4 py-3 text-sm text-[#1A1A1A] tabular-nums focus:outline-none focus:border-[#1A1A1A] min-h-[44px]"
+                      className={`${inputClass} tabular-nums`}
                     />
                   </div>
                 </div>
@@ -270,7 +274,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                   <div>
                     <label
                       htmlFor="checkIn"
-                      className="block text-xs font-medium text-[#1A1A1A] mb-2"
+                      className="block text-xs font-medium text-[#161412] mb-2"
                     >
                       Check-in Date *
                     </label>
@@ -280,14 +284,14 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                       required
                       value={form.checkIn}
                       onChange={(e) => setForm({...form, checkIn: e.target.value})}
-                      className="w-full rounded-md bg-white border border-[#D4CFC5] px-4 py-3 text-sm text-[#1A1A1A] tabular-nums focus:outline-none focus:border-[#1A1A1A] min-h-[44px]"
+                      className={`${inputClass} tabular-nums`}
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="checkOut"
-                      className="block text-xs font-medium text-[#1A1A1A] mb-2"
+                      className="block text-xs font-medium text-[#161412] mb-2"
                     >
                       Check-out Date *
                     </label>
@@ -297,7 +301,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                       required
                       value={form.checkOut}
                       onChange={(e) => setForm({...form, checkOut: e.target.value})}
-                      className="w-full rounded-md bg-white border border-[#D4CFC5] px-4 py-3 text-sm text-[#1A1A1A] tabular-nums focus:outline-none focus:border-[#1A1A1A] min-h-[44px]"
+                      className={`${inputClass} tabular-nums`}
                     />
                   </div>
                 </div>
@@ -305,7 +309,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                 <div>
                   <label
                     htmlFor="specialRequests"
-                    className="block text-xs font-medium text-[#1A1A1A] mb-2"
+                    className="block text-xs font-medium text-[#161412] mb-2"
                   >
                     Special Requests
                   </label>
@@ -315,7 +319,7 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                     value={form.specialRequests}
                     onChange={(e) => setForm({...form, specialRequests: e.target.value})}
                     placeholder="Share timing preferences, celebration notes, or any questions about the stay."
-                    className="w-full rounded-md bg-white border border-[#D4CFC5] px-4 py-3 text-sm text-[#1A1A1A] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#1A1A1A]"
+                    className="w-full rounded-[2px] bg-[#FDFCF9] border border-[#E2DDD2] px-4 py-3 text-sm text-[#161412] placeholder:text-[#8E867B] focus:outline-none focus:border-[#9A7B4F]"
                   />
                 </div>
 
@@ -328,16 +332,16 @@ export function BookingSection({preferredSpace, onClearPreferredSpace}: BookingS
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-medium rounded-md bg-[#1A1A1A] text-white hover:bg-[#333333] transition-colors cursor-pointer min-h-[46px]"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[13px] font-medium tracking-[0.05em] rounded-[2px] bg-[#161412] text-[#FDFCF9] hover:bg-[#2F2B26] transition-colors cursor-pointer min-h-[46px]"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Submit Booking Enquiry</span>
+                    <span>Submit Reservation Enquiry</span>
                   </button>
                   <a
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium rounded-md border border-[#1A1A1A] text-[#1A1A1A] bg-white hover:bg-[#F1EEE9] transition-colors min-h-[46px]"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[13px] font-medium tracking-[0.04em] rounded-[2px] border border-[#161412] text-[#161412] bg-white hover:bg-[#F5F2EC] transition-colors min-h-[46px]"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Send on WhatsApp</span>
