@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "deccanfarmstay-bot"
           git config user.email "decccanfarmstay@gmail.com"
-          git add public/blog/ public/sitemap.xml
+          git add public/blog/ public/sitemap.xml public/feed.xml sitemap.xml feed.xml robots.txt
           if ! git diff --cached --quiet; then
             git commit -m "chore(blog): publish daily SEO article ($(date -u +%Y-%m-%d))"
             git push origin main
@@ -54,12 +54,16 @@ jobs:
           NODE_ENV: production
         run: npm run build
 
-      - name: Verify build output
+      - name: Verify build and XML sitemap output
         run: |
           test -f dist/index.html
           test -f dist/CNAME
           test -f dist/sitemap.xml
+          test -f dist/feed.xml
           test -f dist/blog/posts.json
+          test -f dist/blog/index.html
+          head -n 1 dist/sitemap.xml | grep -q '<?xml version="1.0"'
+          ! grep -qi '<html' dist/sitemap.xml
           ! grep -q 'src="/src/main.tsx"' dist/index.html
 
       - name: Setup Pages

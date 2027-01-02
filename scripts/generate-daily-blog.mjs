@@ -7,6 +7,9 @@ const TOPICS_PATH = path.join(ROOT, 'scripts/seo-topics.json');
 const BLOG_DIR = path.join(ROOT, 'public/blog');
 const BLOG_INDEX_PATH = path.join(BLOG_DIR, 'index.html');
 const SITEMAP_PATH = path.join(ROOT, 'public/sitemap.xml');
+const ROOT_SITEMAP_PATH = path.join(ROOT, 'sitemap.xml');
+const FEED_PATH = path.join(ROOT, 'public/feed.xml');
+const ROOT_FEED_PATH = path.join(ROOT, 'feed.xml');
 
 const SITE_URL = 'https://www.deccanstays.com';
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -18,8 +21,8 @@ const VERIFIED_FACTS = `
 - Email: decccanfarmstay@gmail.com
 - Google Maps link: https://maps.app.goo.gl/RcviLmpAVvjKGCVr9
 - Instagram: https://www.instagram.com/deccanfarmstay?jplx=MTg1NDBobWh4N2lvZg%3D%3D&utm_source=qr
-- Verified outdoor features: Private blue mosaic-tiled swimming pool with stone decking and stainless steel ladder, walled white perimeter for privacy, manicured green lawn, marigold flowering borders, palm trees, shaded outdoor patio table and chairs off the villa doors.
-- Verified indoor features: Panoramic glass conservatory lounge pavilion with floor-to-ceiling windows, timber-slat ceiling, crystal chandelier, fans, split AC, sofas and navy armchairs; spacious double-height air-conditioned main hall with sectional sofas, warm recessed cove lighting, mounted flat-screen TV on dark wood panel, dedicated floor speaker, pool-view horizontal window, wooden six-seater dining table, woven café corner, compact pantry counter fitted with sink; quiet twin-sofa seating nook; sunlit reading corner with deep navy armchairs under botanical artwork.
+- Verified outdoor features: Private mosaic-tiled swimming pool with stone decking, stainless steel ladder, and warm underwater/perimeter lighting for evening swims; walled white perimeter for privacy; manicured green lawn; marigold flowering borders; palm trees; shaded outdoor patio table and chairs off the villa doors; open-air tiled courtyard terrace strung with warm Edison bulbs.
+- Verified indoor features: Panoramic glass conservatory lounge pavilion with floor-to-ceiling windows, timber-slat ceiling, crystal chandelier, fans, split AC, sofas and navy armchairs; spacious double-height air-conditioned main hall with sectional sofas, warm recessed cove lighting, mounted flat-screen TV on dark wood panel, dedicated floor speaker, pool-view horizontal window, wooden six-seater dining table, woven café corner, compact pantry counter fitted with sink; quiet twin-sofa seating nook; sunlit reading corner with deep navy armchairs under botanical artwork; bedroom suites and contemporary lounge shown in walkthrough videos.
 - CRITICAL RULES: NEVER invent prices, tariffs, discounts, bedroom counts, bed types, guest capacity limits, exact travel distances/drive times in minutes or km, star ratings, guest reviews, food catering menus, Wi-Fi speeds, bonfire/barbecue setups, or unconfirmed amenities. Always state that bedroom configurations, group capacity, check-in timings, and rates are confirmed directly on WhatsApp (+91 93461 23497).
 `.trim();
 
@@ -29,6 +32,15 @@ function escapeHtml(value) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function escapeXml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
 function formatDisplayDate(date) {
@@ -54,6 +66,14 @@ function sanitizeGeneratedHtml(raw) {
     .trim();
 }
 
+function trimMetaDescription(text, max = 158) {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-\s]+$/, '') + '.';
+}
+
 async function generateWithGemini(topic, publishedDate) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
@@ -74,11 +94,11 @@ ${VERIFIED_FACTS}
 
 Return ONLY valid JSON with these exact keys (no markdown fences):
 {
-  "metaTitle": "50-62 chars branded SEO title",
-  "metaDescription": "130-158 chars natural summary with call to action",
-  "excerpt": "1 concise engaging sentence for the blog index card (120-165 chars)",
+  "metaTitle": "45-60 chars branded SEO title",
+  "metaDescription": "130-156 chars natural summary with call to action",
+  "excerpt": "1 concise engaging sentence for the blog index card (110-155 chars)",
   "readTime": "4 min read",
-  "bodyHtml": "Clean semantic HTML fragment using only <p>, <h2>, <ul>, <li>, <strong>, and <a> (internal links like ../directions-venkatapur.html or ../faq.html or ./farmhouse-in-toopran-private-pool.html). About 450-650 words. Do NOT include <h1>, hero image, or CTA box — the page template wraps those."
+  "bodyHtml": "Clean semantic HTML fragment using only <p>, <h2>, <ul>, <li>, <strong>, and <a> (internal links like ../directions-venkatapur.html, ../faq.html, ./farmhouse-in-hyderabad-private-pool-retreat.html, or ./farmhouse-in-toopran-private-pool.html). About 450-650 words. Do NOT include <h1>, hero image, or CTA box — the page template wraps those."
 }
 `.trim();
 
@@ -110,9 +130,9 @@ Return ONLY valid JSON with these exact keys (no markdown fences):
   }
 
   return {
-    metaTitle: String(parsed.metaTitle).slice(0, 70),
-    metaDescription: String(parsed.metaDescription).slice(0, 165),
-    excerpt: String(parsed.excerpt || parsed.metaDescription).slice(0, 180),
+    metaTitle: String(parsed.metaTitle).slice(0, 64),
+    metaDescription: trimMetaDescription(parsed.metaDescription, 158),
+    excerpt: trimMetaDescription(parsed.excerpt || parsed.metaDescription, 165),
     readTime: String(parsed.readTime || '4 min read'),
     bodyHtml: sanitizeGeneratedHtml(parsed.bodyHtml),
   };
@@ -121,39 +141,46 @@ Return ONLY valid JSON with these exact keys (no markdown fences):
 function generateFallbackArticle(topic) {
   const kw = escapeHtml(topic.keyword);
   const metaTitle = `${topic.title.slice(0, 44).trim()} – DeccanFarmstay`;
-  const metaDescription = `${topic.title}. Explore DeccanFarmstay in Brahmanpalle, Venkatapur (502334) near Toopran — private pool, glass conservatory, and AC great hall.`;
-  const excerpt = `A practical guide for guests searching ${topic.keyword} around Toopran, Venkatapur, and Telangana — featuring verified DeccanFarmstay spaces.`;
+  const metaDescription = trimMetaDescription(
+    `Explore ${topic.keyword} at DeccanFarmstay in Venkatapur (502334) near Toopran & Hyderabad — private pool, glass conservatory, lit terrace & AC hall.`
+  );
+  const excerpt = trimMetaDescription(
+    `A practical guide for guests searching ${topic.keyword} around Hyderabad, Toopran, and Venkatapur — featuring verified DeccanFarmstay spaces.`,
+    165
+  );
 
   const bodyHtml = `
       <p>
         Guests searching for a <strong>${kw}</strong> often want the same promise: genuine
         countryside calm, clean private facilities, and honest photographs that reflect what awaits
         upon arrival. Located at <strong>6-95/A, Brahmanpalle, Venkatapur, Telangana 502334</strong>,
-        DeccanFarmstay offers a walled estate near Toopran designed for families and small groups.
+        DeccanFarmstay offers a walled estate near Toopran and North Hyderabad designed for families
+        and small groups.
       </p>
 
       <h2>What Awaits Inside the Estate</h2>
       <p>
         ${escapeHtml(topic.angle)} Rather than crowding guests into shared resort spaces, the
-        grounds remain exclusively yours — combining manicured greenery, open skies, and cool
-        air-conditioned living zones under one roof.
+        grounds remain exclusively yours — combining manicured greenery, open skies, glowing evening
+        lighting, and cool air-conditioned living zones under one roof.
       </p>
 
       <ul>
-        <li><strong>Private mosaic swimming pool:</strong> Blue mosaic-tiled pool with stone coping and a stainless steel ladder set inside a walled green lawn framed by palms and flowering marigold beds.</li>
-        <li><strong>Glass conservatory pavilion:</strong> Floor-to-ceiling windows wrapping around a sunlit lounge with a dark timber-slat ceiling, crystal chandelier, fans, split AC, and garden views.</li>
+        <li><strong>Private mosaic swimming pool:</strong> Blue mosaic-tiled pool with stone coping, stainless steel ladder, and warm underwater/perimeter lights set inside a walled green lawn framed by palms and marigolds.</li>
+        <li><strong>Glass conservatory &amp; Edison-lit terrace:</strong> Floor-to-ceiling windows wrapping around a sunlit AC lounge, plus an open-air tiled courtyard terrace strung with warm Edison bulbs for evening conversations.</li>
         <li><strong>Spacious AC great hall:</strong> Double-height living space featuring sectional sofas, recessed cove lighting, flat-screen TV on a timber panel, dedicated floor speaker, six-seater wooden dining table, café corner, and pantry counter with sink.</li>
-        <li><strong>Quiet reading corners:</strong> Tucked-away twin-sofa seating nook and sunlit navy armchairs beneath botanical wall art for slower afternoons.</li>
+        <li><strong>Quiet suites &amp; reading corners:</strong> Preview our bedroom suites and lounge via portrait walkthrough videos alongside the sunlit navy reading armchairs.</li>
       </ul>
 
       <h2>Planning Your Visit Smoothly</h2>
       <p>
-        Because travel times vary depending on your starting neighbourhood around Toopran, Medak,
-        or North Hyderabad, we recommend checking live navigation directly through our
-        <a href="../directions-venkatapur.html" style="text-decoration: underline;">Directions &amp; Map Guide</a>
+        Because travel times vary depending on your starting neighbourhood around Hyderabad, Toopran,
+        or Medak, check live navigation directly through our
+        <a href="../directions-venkatapur.html">Directions &amp; Map Guide</a>
         before leaving. You can also browse common guest answers on our
-        <a href="../faq.html" style="text-decoration: underline;">FAQ page</a> or read our guide to a
-        <a href="./farmhouse-in-toopran-private-pool.html" style="text-decoration: underline;">private pool farmhouse in Toopran</a>.
+        <a href="../faq.html">FAQ page</a>, explore our
+        <a href="./farmhouse-in-hyderabad-private-pool-retreat.html">farmhouse in Hyderabad guide</a>,
+        or read our <a href="./farmhouse-in-toopran-private-pool.html">farmhouse in Toopran guide</a>.
       </p>
 
       <h2>Direct Enquiry &amp; Confirmation</h2>
@@ -221,7 +248,8 @@ function buildArticleHtml({slug, topic, content, publishedDate, isoDate, related
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(content.metaTitle)}</title>
     <meta name="description" content="${escapeHtml(content.metaDescription)}" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="DeccanFarmstay" />
     <link rel="canonical" href="${canonical}" />
     <link rel="icon" href="../favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
@@ -234,6 +262,9 @@ function buildArticleHtml({slug, topic, content, publishedDate, isoDate, related
     <meta property="og:description" content="${escapeHtml(content.metaDescription)}" />
     <meta property="og:image" content="${imageAbs}" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(topic.title)}" />
+    <meta name="twitter:description" content="${escapeHtml(content.metaDescription)}" />
+    <meta name="twitter:image" content="${imageAbs}" />
     <script type="application/ld+json">
 ${jsonLd}
     </script>
@@ -262,6 +293,13 @@ ${breadcrumbLd}
         </nav>
         <a href="../#booking" class="btn btn-primary">Reserve</a>
       </div>
+      <nav class="mobile-nav-strip" aria-label="Mobile quick links">
+        <a href="../">Home</a>
+        <a href="./">Journal</a>
+        <a href="../faq.html">FAQ</a>
+        <a href="../directions-venkatapur.html">Directions</a>
+        <a href="../#booking">Reserve</a>
+      </nav>
     </header>
 
     <main class="article-container article-body">
@@ -305,7 +343,7 @@ ${relatedCards}
     <footer class="site-footer">
       <div class="footer-inner">
         <div>
-          <strong style="font-family: var(--serif); font-size: 22px; color: #FAF8F4;">DeccanFarmstay</strong>
+          <strong style="font-family: var(--serif); font-size: 22px; color: #FDFCF9;">DeccanFarmstay</strong>
           <p style="margin: 8px 0 0;">6-95/A, Brahmanpalle, Venkatapur, Telangana 502334</p>
         </div>
         <div class="footer-links">
@@ -350,20 +388,76 @@ function renderIndexCards(posts) {
     .join('\n\n');
 }
 
-function updateSitemap(slug, isoDate) {
-  const loc = `${SITE_URL}/blog/${slug}.html`;
-  let xml = fs.readFileSync(SITEMAP_PATH, 'utf8');
-  if (xml.includes(`<loc>${loc}</loc>`)) return xml;
+function buildSitemapXml(posts, latestDate) {
+  const staticUrls = [
+    {loc: `${SITE_URL}/`, lastmod: latestDate, changefreq: 'daily', priority: '1.0'},
+    {loc: `${SITE_URL}/blog/`, lastmod: latestDate, changefreq: 'daily', priority: '0.9'},
+  ];
+  const postUrls = posts.map((post) => ({
+    loc: `${SITE_URL}/blog/${post.slug}.html`,
+    lastmod: post.isoDate || latestDate,
+    changefreq: 'weekly',
+    priority: '0.8',
+  }));
+  const infoUrls = [
+    {loc: `${SITE_URL}/faq.html`, lastmod: latestDate, changefreq: 'monthly', priority: '0.8'},
+    {loc: `${SITE_URL}/directions-venkatapur.html`, lastmod: latestDate, changefreq: 'monthly', priority: '0.8'},
+  ];
+  const all = [...staticUrls, ...postUrls, ...infoUrls];
+  const body = all
+    .map(
+      (u) => `  <url>
+    <loc>${escapeXml(u.loc)}</loc>
+    <lastmod>${escapeXml(u.lastmod)}</lastmod>
+    <changefreq>${escapeXml(u.changefreq)}</changefreq>
+    <priority>${escapeXml(u.priority)}</priority>
+  </url>`
+    )
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
 
-  const entry = `  <url>
-    <loc>${loc}</loc>
-    <lastmod>${isoDate}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>\n`;
+function buildRssXml(posts) {
+  const nowRfc = new Date().toUTCString();
+  const items = posts
+    .map((post) => {
+      const link = `${SITE_URL}/blog/${post.slug}.html`;
+      const pubDate = new Date(`${post.isoDate || '2027-01-01'}T03:30:00Z`).toUTCString();
+      return `    <item>
+      <title>${escapeXml(post.title)}</title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <pubDate>${escapeXml(pubDate)}</pubDate>
+      <category>${escapeXml(post.category)}</category>
+      <description>${escapeXml(post.excerpt)}</description>
+    </item>`;
+    })
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>DeccanFarmstay Journal</title>\n    <link>${SITE_URL}/blog/</link>\n    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n    <description>Countryside guides covering private pool farmhouses in Hyderabad, Toopran, Venkatapur, and Telangana.</description>\n    <language>en-IN</language>\n    <lastBuildDate>${escapeXml(nowRfc)}</lastBuildDate>\n${items}\n  </channel>\n</rss>\n`;
+}
 
-  xml = xml.replace('</urlset>', `${entry}</urlset>`);
-  return xml;
+function buildBlogIndexJsonLd(posts) {
+  return JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'DeccanFarmstay Journal & Travel Guides',
+      description:
+        'Countryside travel guides covering private pool farmhouses in Hyderabad, Toopran, Venkatapur, and Telangana.',
+      url: `${SITE_URL}/blog/`,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: posts.map((post, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `${SITE_URL}/blog/${post.slug}.html`,
+          name: post.title,
+        })),
+      },
+    },
+    null,
+    8
+  );
 }
 
 async function main() {
@@ -375,7 +469,6 @@ async function main() {
   const isoDate = formatIsoDate(now);
   const publishedDate = formatDisplayDate(now);
 
-  // Pick next unpublished topic; if all are published, cycle with a fresh dated slug
   let selectedTopic = topics.find((t) => !existingSlugs.has(t.slug));
   let finalSlug = selectedTopic?.slug;
 
@@ -441,8 +534,8 @@ async function main() {
   // 2. Update posts.json
   fs.writeFileSync(POSTS_PATH, JSON.stringify({posts: updatedPosts}, null, 2) + '\n', 'utf8');
 
-  // 3. Update public/blog/index.html between markers
-  const indexHtml = fs.readFileSync(BLOG_INDEX_PATH, 'utf8');
+  // 3. Update public/blog/index.html cards & JSON-LD
+  let indexHtml = fs.readFileSync(BLOG_INDEX_PATH, 'utf8');
   const startMarker = '<!-- BLOG_CARDS_START -->';
   const endMarker = '<!-- BLOG_CARDS_END -->';
   const startIdx = indexHtml.indexOf(startMarker);
@@ -450,17 +543,32 @@ async function main() {
   if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
     throw new Error('Missing BLOG_CARDS_START / BLOG_CARDS_END markers in public/blog/index.html');
   }
-  const updatedIndex =
+  indexHtml =
     indexHtml.slice(0, startIdx + startMarker.length) +
     '\n' +
     renderIndexCards(updatedPosts) +
     '\n        ' +
     indexHtml.slice(endIdx);
-  fs.writeFileSync(BLOG_INDEX_PATH, updatedIndex, 'utf8');
 
-  // 4. Update public/sitemap.xml
-  const updatedSitemap = updateSitemap(finalSlug, isoDate);
-  fs.writeFileSync(SITEMAP_PATH, updatedSitemap, 'utf8');
+  const ldStart = '<!-- BLOG_JSONLD_START -->';
+  const ldEnd = '<!-- BLOG_JSONLD_END -->';
+  const ldStartIdx = indexHtml.indexOf(ldStart);
+  const ldEndIdx = indexHtml.indexOf(ldEnd);
+  if (ldStartIdx !== -1 && ldEndIdx !== -1 && ldEndIdx > ldStartIdx) {
+    indexHtml =
+      indexHtml.slice(0, ldStartIdx + ldStart.length) +
+      `\n    <script type="application/ld+json">\n${buildBlogIndexJsonLd(updatedPosts)}\n    </script>\n    ` +
+      indexHtml.slice(ldEndIdx);
+  }
+  fs.writeFileSync(BLOG_INDEX_PATH, indexHtml, 'utf8');
+
+  // 4. Rebuild pure XML sitemap + RSS feed in public/ and root
+  const sitemapXml = buildSitemapXml(updatedPosts, isoDate);
+  const rssXml = buildRssXml(updatedPosts);
+  fs.writeFileSync(SITEMAP_PATH, sitemapXml, 'utf8');
+  fs.writeFileSync(ROOT_SITEMAP_PATH, sitemapXml, 'utf8');
+  fs.writeFileSync(FEED_PATH, rssXml, 'utf8');
+  fs.writeFileSync(ROOT_FEED_PATH, rssXml, 'utf8');
 
   console.log(`Published daily blog: public/blog/${finalSlug}.html (${selectedTopic.keyword})`);
 }

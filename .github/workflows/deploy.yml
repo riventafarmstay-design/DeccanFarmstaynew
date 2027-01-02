@@ -34,13 +34,18 @@ jobs:
           NODE_ENV: production
         run: npm run build
 
-      - name: Verify build output
+      - name: Verify build and XML sitemap output
         run: |
           test -f dist/index.html
           test -f dist/CNAME
           test -f dist/sitemap.xml
+          test -f dist/feed.xml
           test -f dist/robots.txt
           test -f dist/.nojekyll
+          test -f dist/blog/index.html
+          head -n 1 dist/sitemap.xml | grep -q '<?xml version="1.0"'
+          grep -q '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' dist/sitemap.xml
+          ! grep -qi '<html' dist/sitemap.xml
           ! grep -q 'src="/src/main.tsx"' dist/index.html
 
       - name: Setup Pages
